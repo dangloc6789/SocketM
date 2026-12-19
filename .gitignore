@@ -1,32 +1,21 @@
-# Prerequisites
-*.d
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
 
-# Compiled Object files
-*.slo
-*.lo
-*.o
-*.obj
+# Django
+*.sqlite3
+*.log
+/deliver/staticfiles/
 
-# Precompiled Headers
-*.gch
-*.pch
+# Environment / secrets
+.env
+.env.*
 
-# Compiled Dynamic libraries
-*.so
-*.dylib
-*.dll
-
-# Fortran module files
-*.mod
-*.smod
-
-# Compiled Static libraries
-*.lai
-*.la
-*.a
-*.lib
-
-# Executables
-*.exe
-*.out
-*.app
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store

@@ -1,0 +1,134 @@
+[
+  {
+    "model": "customer.category",
+    "pk": 1,
+    "fields": {
+      "name": "Appetizers"
+    }
+  },
+  {
+    "model": "customer.category",
+    "pk": 2,
+    "fields": {
+      "name": "Entre"
+    }
+  },
+  {
+    "model": "customer.category",
+    "pk": 3,
+    "fields": {
+      "name": "Dessert"
+    }
+  },
+  {
+    "model": "customer.category",
+    "pk": 4,
+    "fields": {
+      "name": "Drink"
+    }
+  },
+  {
+    "model": "customer.menuitem",
+    "pk": 1,
+    "fields": {
+      "name": "App 1",
+      "description": "App1",
+      "image": "menu_images/foody-chan-ga-sa-tac-shop-online-ton-dan-874-636555978186666412.jpg",
+      "price": "4.99",
+      "category": [
+        1
+      ]
+    }
+  },
+  {
+    "model": "customer.menuitem",
+    "pk": 2,
+    "fields": {
+      "name": "App 2",
+      "description": "App2",
+      "image": "menu_images/download.jpg",
+      "price": "3.99",
+      "category": [
+        1
+      ]
+    }
+  },
+  {
+    "model": "customer.menuitem",
+    "pk": 3,
+    "fields": {
+      "name": "Entre 1",
+      "description": "Entre1",
+      "image": "menu_images/roasted-chicken-wholegrain.jpg",
+      "price": "2.99",
+      "category": [
+        2
+      ]
+    }
+  },
+  {
+    "model": "customer.menuitem",
+    "pk": 4,
+    "fields": {
+      "name": "Entre 2",
+      "description": "Entre2",
+      "image": "menu_images/tải_xuống_1.jpg",
+      "price": "6.99",
+      "category": [
+        2
+      ]
+    }
+  },
+  {
+    "model": "customer.menuitem",
+    "pk": 5,
+    "fields": {
+      "name": "Dess 1",
+      "description": "Dessert 1",
+      "image": "menu_images/tải_xuống_2.jpg",
+      "price": "2.99",
+      "category": [
+        3
+      ]
+    }
+  },
+  {
+    "model": "customer.menuitem",
+    "pk": 6,
+    "fields": {
+      "name": "Dess 2",
+      "description": "Dessert2",
+      "image": "menu_images/tải_xuống_3.jpg",
+      "price": "1.99",
+      "category": [
+        3
+      ]
+    }
+  },
+  {
+    "model": "customer.menuitem",
+    "pk": 7,
+    "fields": {
+      "name": "Drink 1",
+      "description": "Drink1",
+      "image": "menu_images/tải_xuống_4.jpg",
+      "price": "1.99",
+      "category": [
+        4
+      ]
+    }
+  },
+  {
+    "model": "customer.menuitem",
+    "pk": 8,
+    "fields": {
+      "name": "Drink2",
+      "description": "Drink 2",
+      "image": "menu_images/tải_xuống_5.jpg",
+      "price": "1.99",
+      "category": [
+        4
+      ]
+    }
+  }
+]

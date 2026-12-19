@@ -20,6 +20,13 @@
             <p class="font-weight-bold pt-4">Total: {{ price }}</p>
         </div>
     </div>
+    {% if is_paid %}
+    <div class="row justify-content-center pb-5 pt-5">
+        <div class="col-md-6 text-center">
+            <h3>This order has been paid.</h3>
+        </div>
+    </div>
+    {% else %}
     <div class="row justify-content-center pb-2 pt-5">
         <div class="col-md-6 text-center">
             <h3>Pay Now or Pay With Cash At Delivery</h3>
@@ -28,9 +35,13 @@
     <div class="row justify-content-center pb-5">
         <div class="col-md-6 text-center">
             <div id="paypal-button"></div>
+            <p id="payment-error" class="text-danger pt-3" style="display:none"></p>
         </div>
     </div>
+    {% endif %}
 </div>
+
+{% if not is_paid and paypal_client_id %}
 
 <script src="https://www.paypalobjects.com/api/checkout.js"></script>
 <script>
@@ -53,10 +64,9 @@ const csrftoken = getCookie('csrftoken');
 
   paypal.Button.render({
     // Configure environment
-    env: 'sandbox',
+    env: '{{ paypal_env }}',
     client: {
-      sandbox: 'AYS5tUIqH7wuUuxnk4obK8je37HkkRvW98wkLpOJtKAvwB7Xpt5lOC058cTCf6jnlAGukXvIRsiz3LDe',
-      production: 'demo_production_client_id'
+      '{{ paypal_env }}': '{{ paypal_client_id|escapejs }}'
     },
     // Customize button (optional)
     locale: 'en_US',
@@ -76,7 +86,8 @@ const csrftoken = getCookie('csrftoken');
           amount: {
             total: '{{ price }}',
             currency: 'USD'
-          }
+          },
+          custom: '{{ pk }}'
         }]
       });
     },
@@ -90,9 +101,13 @@ const csrftoken = getCookie('csrftoken');
             beforeSend: function(request) {
                 request.setRequestHeader('X-CSRFToken', csrftoken)
             },
-            data: JSON.stringify({'isPaid': true}),
-            success: function(data) {
-                window.location.href = '/payment-confirmation/'
+            contentType: 'application/json',
+            data: JSON.stringify({'paymentID': data.paymentID}),
+            success: function() {
+                window.location.href = "{% url 'payment-confirmation' %}"
+            },
+            error: function() {
+                $('#payment-error').text('Could not verify your payment. Please contact us with your order number.').show()
             }
         })
       });
@@ -100,4 +115,5 @@ const csrftoken = getCookie('csrftoken');
   }, '#paypal-button');
 
 </script>
+{% endif %}
 {% endblock content %}
